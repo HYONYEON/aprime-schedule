@@ -3,11 +3,11 @@
   "note": "2주 간 업로드 예정 목록",
   "undatedTitle": "12~1월 편집 목록",
   "items": [
-    { "date": "", "title": "조성민 대표님 번외편 EP.01 1~4부", "status": "" },
-    { "date": "", "title": "조성민의 장부 EP.01 1~6부", "status": "" },
     { "date": "", "title": "A-prime 팟캐스트 EP.03 4~6부", "status": "" },
     { "date": "", "title": "A-prime 팟캐스트 EP.04 1~6부", "status": "" },
     { "date": "", "title": "A-prime 번외편 EP.03~04", "status": "" },
+    { "date": "", "title": "조성민의 장부 EP.01 1~6부", "status": "" },
+    { "date": "", "title": "조성민 대표님 번외편 EP.01 1~4부", "status": "" },
     { "date": "2026-12-01", "title": "A-prime 번외편 EP.04", "status": "업로드 예정" },
     { "date": "2026-12-03", "title": "조성민의 장부 EP.01_1부", "status": "최종 수정 작업중" },
     { "date": "2026-12-05", "title": "A-prime 팟캐스트 EP.03_4부", "status": "최종 수정 작업중" },
