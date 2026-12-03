@@ -244,6 +244,7 @@ const TYPE_ALIAS = {'본편':'본편(팟캐스트)','팟캐스트':'본편(팟�
 const ST_CLS = {'가능':'ok','불가':'no','미정':'maybe'};
 const DOW = ['일','월','화','수','목','금','토'];
 
+const HIDE_MEMBERS = ['김충환'];   // 더 이상 출연하지 않는 분(2026-12-04) — 구글 시트 명단에는 남아 있어도 화면에서 뺌
 let DATA = {config:{}, members:[], availability:[], confirmed:[]};
 let me = null, selDate = null, groupFilter = '전체';
 let multi = false; const picked = new Set();
@@ -262,7 +263,7 @@ async function load(silent){
     const r = await fetch(API, {cache:'no-store'});
     const j = await r.json();
     if(!j.ok) throw new Error(j.error||'error');
-    DATA = j; DATA.confirmed.forEach(c=>{ c.type = TYPE_ALIAS[c.type] || c.type; });
+    DATA = j; DATA.members = (j.members||[]).filter(m => !HIDE_MEMBERS.includes(m.name)); DATA.availability = (j.availability||[]).filter(x => !HIDE_MEMBERS.includes(x.name)); DATA.confirmed.forEach(c=>{ c.type = TYPE_ALIAS[c.type] || c.type; });
     const seen = new Set(); DATA.confirmed = DATA.confirmed.filter(c => { const k = c.date+'|'+c.type; if(seen.has(k)) return false; seen.add(k); return true; }); // 별칭 통합 후 중복 제거
     notice('');
     const t=new Date(); $('updated').textContent = `업데이트 ${pad(t.getHours())}:${pad(t.getMinutes())}`;
