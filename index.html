@@ -56,6 +56,8 @@
   .uplist{overflow:auto;padding:4px 16px 16px}
   .upday h4{margin:14px 0 4px;font-size:13px;color:var(--navy);display:flex;align-items:center;gap:6px}
   .upday.today h4{color:var(--orange-d)}
+  .upday.past{opacity:.55}
+  .upday.past h4::after{content:'지난 일정';font-size:10px;background:#E2E8F0;color:#475569;border-radius:999px;padding:1px 7px}
   .upday.today h4::after{content:'오늘';font-size:10px;background:var(--orange);color:#fff;border-radius:999px;padding:1px 7px}
   .up{display:flex;align-items:center;gap:8px;padding:6px 0 6px 10px;border-left:3px solid var(--kc,#94A3B8);margin:4px 0;font-size:13px;line-height:1.4}
   .up span:first-child{flex:1;min-width:0}
@@ -586,13 +588,14 @@ function renderUploads(j){
   $('upUpdated').textContent = j.updated ? (d => `${d.getMonth()+1}/${d.getDate()} 기준`)(new Date(j.updated+'T00:00:00')) : '';
   $('upNote').textContent = j.note || '';
   const row = it => `<div class="up" style="--kc:${upKind(it.title)||'#94A3B8'}"><span>${esc(it.title)}</span>${it.status?`<span class="st ${UP_ST[it.status]||''}">${esc(it.status)}</span>`:''}</div>`;
-  const items = (j.items||[]).filter(it => !it.date || it.date >= todayStr);
+  const UP_KEEP = 7, cd = new Date(Date.now() - UP_KEEP*864e5), cutStr = ymd(cd.getFullYear(), cd.getMonth()+1, cd.getDate());   // 지난 일주일 일정도 남김(2026-12-07)
+  const items = (j.items||[]).filter(it => !it.date || it.date >= cutStr);
   const days = {}; items.filter(it=>it.date).forEach(it => (days[it.date] = days[it.date]||[]).push(it));
   const undated = items.filter(it=>!it.date);
   let html = undated.length ? `<div class="upday"><h4>${esc(j.undatedTitle || '진행 중')}</h4>${undated.map(row).join('')}</div>` : '';
   html += Object.keys(days).sort().map(k => {
     const d = new Date(k+'T00:00:00');
-    return `<div class="upday ${k===todayStr?'today':''}"><h4>${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})</h4>${days[k].map(row).join('')}</div>`;
+    return `<div class="upday ${k===todayStr?'today':''}${k<todayStr?' past':''}"><h4>${d.getMonth()+1}/${d.getDate()} (${DOW[d.getDay()]})</h4>${days[k].map(row).join('')}</div>`;
   }).join('');
   $('uploads').innerHTML = html || '<div class="upempty">예정된 일정이 없습니다</div>';
 }
